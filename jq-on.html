@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Hello World</title>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+		<style>
+			div {
+				width: 500px;
+				height: 100px;
+				text-align: center;
+				font-size: 50px;
+			}
+		</style>
+	</head>
+	<body>
+
+		<div id="div1" style="background-color: yellow;">
+		</div>
+
+		<br>
+
+		<div id="div2" style="background-color: pink;">
+		</div>
+
+		<br>
+
+		<button onclick="do_reset()">Reset</button>
+
+		<script>
+			let div1_clicks = 0;
+			let div2_clicks = 0;
+
+			function do_reset() {
+				div1_clicks = 0;
+				div2_clicks = 0;
+				$("#div1").html(div1_clicks);
+				$("#div2").html(div2_clicks);
+			}
+
+			$("#div1").on("click", function() {
+				div1_clicks++;
+				$("#div1").html(div1_clicks);
+			});
+
+			$("#div2").on("click", function() {
+				div2_clicks++;
+				$("#div2").html(div2_clicks);
+			});
+
+			function say_ready() {
+				console.log('ready!');
+				console.log('ready!');
+			}
+
+			function say_hello() {
+				console.log('hello!');
+				console.log('hello!');
+			}
+
+			$(document).click(say_ready);
+			/*
+			say_ready();
+
+			$(document).ready(say_ready);
+			$(document).ready(function() {
+					console.log('ready!');
+				}
+			);
+			*/
+
+		</script>
+
+
+	</body>
+</html>
